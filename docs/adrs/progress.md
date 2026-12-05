@@ -15,7 +15,7 @@
 | 2. ADRs e índice | Redigir 15 ADRs no formato MADR e montar o [índice](README.md) com a linha do tempo, o grafo Mermaid e dez exclusões pelos 3 Es. | Concluída em 2026-12-05 |
 | 3. HLD e C4 | Redigir o [HLD](../HLD.md) e os níveis [C1](../c4/horalis-c1.puml), [C2](../c4/horalis-c2.puml) e [C3](../c4/horalis-c3.puml) da arquitetura na base oficial. | Concluída em 2026-12-05 |
 | 4. README e auditoria | Redigir o [README da entrega](../../README.md) e reexecutar as verificações de evidências, links, relações, diagramas, ancestralidade e escopo. | Concluída em 2026-12-05 |
-| 5. Publicação | Com autorização, enviar a branch e abrir o PR no repositório indicado. Aguardar a revisão e o merge pelo responsável com preservação da ancestralidade. Conferir a ancestralidade e o escopo do diff na `main` pública e registrar o link de entrega. | Aguardando autorização |
+| 5. Publicação | Publicar a branch e abrir o [PR #1](https://github.com/fabriciovitorio/mba-ia-arqueologia-decisoes/pull/1) para revisão. Depois do merge pelo responsável, conferir a ancestralidade e o escopo do diff na `main` pública. | Aguardando revisão e merge |
 
 ## Forma de trabalho
 
