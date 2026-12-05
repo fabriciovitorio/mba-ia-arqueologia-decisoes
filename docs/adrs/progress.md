@@ -12,8 +12,8 @@
 | Etapa | Entrega e verificação | Status |
 | --- | --- | --- |
 | 1. Base e investigação | Importar o histórico oficial, preservar as duas ancestralidades e cruzar commits, código e rastros de 2019 a 2025 no [mapa de evidências](evidence-map.md). | Concluída em 2026-12-05 |
-| 2. ADRs e índice | Escrever de 8 a 16 ADRs no formato MADR, numeradas em ordem cronológica, com status, evidências, relações e `Needs Input` onde couber. Montar o índice cronológico, o grafo Mermaid e justificar ao menos quatro exclusões pelos 3 Es. Conferir datas, hashes, caminhos, links e relações. | Aguardando autorização |
-| 3. HLD e C4 | Documentar as dez seções do HLD com base no código e na configuração do commit de referência. Vincular ADRs vigentes. Produzir C1, C2 e C3 coerentes com o HLD, indicar a tecnologia de cada relação do C2 e executar `-checkonly` com PlantUML a partir do primeiro diagrama. | Pendente |
+| 2. ADRs e índice | Redigir 15 ADRs no formato MADR e montar o [índice](README.md) com a linha do tempo, o grafo Mermaid e dez exclusões pelos 3 Es. | Concluída em 2026-12-05 |
+| 3. HLD e C4 | Documentar as dez seções do HLD com base no código e na configuração do commit de referência. Vincular ADRs vigentes. Produzir C1, C2 e C3 coerentes com o HLD, indicar a tecnologia de cada relação do C2 e executar `-checkonly` com PlantUML a partir do primeiro diagrama. | Aguardando autorização |
 | 4. README e auditoria | Documentar ferramentas, método, pelo menos dois prompts usados, dois erros reais de IA com evidência e correção, e a ordem de leitura. Reexecutar as verificações dos artefatos e comparar a entrega com a base para conferir o escopo do diff. | Pendente |
 | 5. Publicação | Com autorização, enviar a branch e abrir o PR no repositório indicado. Aguardar a revisão e o merge pelo responsável com preservação da ancestralidade. Conferir a ancestralidade e o escopo do diff na `main` pública e registrar o link de entrega. | Pendente |
 
@@ -30,3 +30,10 @@
 - Clone não raso, com 163 commits na referência oficial. A `main` de entrega original e a `main` oficial são ancestrais da branch de documentação. A árvore do commit de integração é idêntica à árvore da base oficial.
 - O mapa reúne 14 candidatos principais, duas decisões para revisão e oito candidatos a exclusão. Foram conferidos os hashes, os caminhos históricos, os links locais e a ordem das datas propostas.
 - O diff em relação à base está restrito a `docs/adrs/`. A aplicação e seus testes permaneceram fora desta etapa de investigação documental.
+
+## Verificações da etapa 2
+
+- As 15 ADRs têm numeração contínua, datas cronológicas, metadados YAML e seções MADR. Dois registros têm status `Superseded`. A adoção do Sentry entrou no conjunto com o motivo e as alternativas em `Needs Input`.
+- A validação das ADRs e do índice conferiu 63 hashes na ancestralidade oficial, 37 caminhos históricos, links locais, datas em commits ou rastros citados, relações recíprocas de substituição e emenda, e a correspondência entre metadados e as dez ligações do grafo.
+- O bloco Mermaid do índice renderizou em SVG no contêiner Mermaid CLI 11.12.0. A validação foi local, e a publicação no GitHub fica para a etapa 5.
+- A etapa teve apenas alterações de documentação. A conferência de escopo e `git diff --check` foi aplicada em relação à base oficial.
