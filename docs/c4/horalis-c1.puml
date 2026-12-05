@@ -1,0 +1,29 @@
+@startuml
+!include <C4/C4_Context>
+
+title Horalis — C1 · Contexto
+LAYOUT_WITH_LEGEND()
+
+Person(recepcao, "Recepção da clínica", "Usa o painel para atender pacientes e organizar a agenda.")
+Person(profissional, "Profissional da clínica", "Consulta a agenda e registra o status dos atendimentos no painel.")
+Person(paciente, "Paciente", "Consulta horários, gerencia suas consultas e recebe lembretes.")
+
+System(horalis, "Horalis", "SaaS de agendamento para clínicas, com painel web, API do paciente e lembretes.")
+System_Ext(app_paciente, "App do paciente", "Cliente móvel da API da Horalis, mantido fora deste repositório.")
+System_Ext(armazenamento_s3, "Armazenamento compatível com S3", "Guarda os exames e documentos anexados a consultas.")
+System_Ext(meta, "WhatsApp Cloud API (Meta)", "Canal principal de lembretes para pacientes que deram aceite.")
+System_Ext(twilio, "Twilio", "Canal SMS usado quando WhatsApp não é elegível ou falha.")
+System_Ext(sentry, "Sentry", "Recebe eventos de erro quando configurado.")
+
+Rel(recepcao, horalis, "Gerencia agenda, pacientes e anexos")
+Rel(profissional, horalis, "Consulta agenda e atualiza atendimentos")
+Rel(paciente, app_paciente, "Consulta horários e marca, reagenda ou cancela consultas")
+Rel(app_paciente, horalis, "Consome a API v1")
+Rel(horalis, armazenamento_s3, "Grava anexos e gera links temporários")
+Rel(horalis, meta, "Solicita envio de lembretes quando o canal está habilitado")
+Rel(horalis, twilio, "Solicita envio de SMS quando o canal está habilitado")
+Rel(meta, paciente, "Entrega lembretes por WhatsApp")
+Rel(twilio, paciente, "Entrega lembretes por SMS")
+Rel(horalis, sentry, "Reporta exceções quando há DSN")
+
+@enduml

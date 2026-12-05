@@ -1,34 +1,19 @@
-# Python
-__pycache__/
-*.py[cod]
-.venv/
-.pytest_cache/
-.ruff_cache/
-.mypy_cache/
-
-# Variáveis de ambiente e credenciais
+/.phpunit.cache
+/node_modules
+/public/build
+/public/hot
+/public/storage
+/storage/*.key
+/vendor
 .env
-.env.*
-!.env.example
-*.pem
-*.key
-
-# IDE
-.vscode/
-.idea/
-
-# Logs e arquivos temporários
-*.log
-tmp/
-
-# Build
-dist/
-build/
-*.egg-info/
-
-# Cobertura de testes
-.coverage
-htmlcov/
-
-# prompt
-prompt.md
+.env.backup
+.env.production
+.phpunit.result.cache
+Homestead.json
+Homestead.yaml
+auth.json
+npm-debug.log
+yarn-error.log
+/.fleet
+/.idea
+/.vscode
