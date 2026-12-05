@@ -1,0 +1,38 @@
+@startuml
+!include <C4/C4_Container>
+
+title Horalis — C2 · Contêineres
+LAYOUT_WITH_LEGEND()
+
+Person(equipe, "Equipe da clínica", "Recepção e profissionais acessam o painel no navegador.")
+System_Ext(app_paciente, "App do paciente", "Cliente da API v1.")
+System_Ext(meta, "WhatsApp Cloud API (Meta)", "Entrega lembretes pelo WhatsApp.")
+System_Ext(twilio, "Twilio", "Entrega lembretes por SMS.")
+System_Ext(sentry, "Sentry", "Recebe eventos de erro quando configurado.")
+
+System_Boundary(horalis, "Horalis · serviços do Compose") {
+    Container(nginx, "nginx", "Nginx 1.27", "Serve arquivos públicos e encaminha as requisições da aplicação.")
+    Container(app, "app", "PHP 8.2 / PHP-FPM / Laravel 10", "Serve o painel Blade e a API REST v1.")
+    Container(scheduler, "scheduler", "Laravel Artisan / schedule:work", "Seleciona agendamentos elegíveis e enfileira lembretes a cada dez minutos.")
+    Container(worker, "worker", "Laravel Artisan / queue:work", "Consome notificacoes e default e envia os lembretes.")
+    ContainerDb(postgres, "postgres", "PostgreSQL 16", "Mantém dados das clínicas, tokens e registros de jobs falhos.")
+    ContainerDb(redis, "redis", "Redis 7", "Armazena sessões, cache, travas e filas.")
+    ContainerDb(s3, "s3", "S3Mock 4.7.0 em desenvolvimento", "Armazena anexos pela API S3 com endpoint configurável.")
+}
+
+Rel(equipe, nginx, "Usa o painel", "HTTP / HTML e formulários")
+Rel(app_paciente, nginx, "Consome a API v1", "HTTP / JSON e Bearer nas rotas autenticadas")
+Rel(nginx, app, "Encaminha páginas e endpoints dinâmicos", "FastCGI / TCP 9000")
+Rel(app, postgres, "Lê e grava dados e tokens", "SQL / PDO PostgreSQL")
+Rel(app, redis, "Usa sessões e cache", "RESP / Predis")
+Rel(app, s3, "Grava objetos e gera URLs pré-assinadas", "API S3 / HTTP no Compose")
+Rel(equipe, s3, "Baixa anexos pelo redirecionamento do painel", "GET HTTP com URL pré-assinada no Compose")
+Rel(app, sentry, "Reporta exceções quando há DSN", "HTTPS / SDK Sentry")
+Rel(scheduler, postgres, "Seleciona agendamentos por clínica", "SQL / PDO PostgreSQL")
+Rel(scheduler, redis, "Controla duplicidade e publica jobs", "RESP / fila Laravel Redis")
+Rel(worker, redis, "Consome jobs de lembretes", "RESP / fila Laravel Redis")
+Rel(worker, postgres, "Lê consultas, grava envios e registra falhas de jobs", "SQL / PDO PostgreSQL")
+Rel(worker, meta, "Envia templates quando o canal está habilitado", "HTTPS / JSON / Bearer")
+Rel(worker, twilio, "Solicita SMS quando o canal está habilitado", "HTTPS / formulário / Basic Auth")
+
+@enduml

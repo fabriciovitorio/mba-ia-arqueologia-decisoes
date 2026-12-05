@@ -13,8 +13,8 @@
 | --- | --- | --- |
 | 1. Base e investigação | Importar o histórico oficial, preservar as duas ancestralidades e cruzar commits, código e rastros de 2019 a 2025 no [mapa de evidências](evidence-map.md). | Concluída em 2026-12-05 |
 | 2. ADRs e índice | Redigir 15 ADRs no formato MADR e montar o [índice](README.md) com a linha do tempo, o grafo Mermaid e dez exclusões pelos 3 Es. | Concluída em 2026-12-05 |
-| 3. HLD e C4 | Documentar as dez seções do HLD com base no código e na configuração do commit de referência. Vincular ADRs vigentes. Produzir C1, C2 e C3 coerentes com o HLD, indicar a tecnologia de cada relação do C2 e executar `-checkonly` com PlantUML a partir do primeiro diagrama. | Aguardando autorização |
-| 4. README e auditoria | Documentar ferramentas, método, pelo menos dois prompts usados, dois erros reais de IA com evidência e correção, e a ordem de leitura. Reexecutar as verificações dos artefatos e comparar a entrega com a base para conferir o escopo do diff. | Pendente |
+| 3. HLD e C4 | Redigir o [HLD](../HLD.md) e os níveis [C1](../c4/horalis-c1.puml), [C2](../c4/horalis-c2.puml) e [C3](../c4/horalis-c3.puml) da arquitetura na base oficial. | Concluída em 2026-12-05 |
+| 4. README e auditoria | Documentar ferramentas, método, pelo menos dois prompts usados, dois erros reais de IA com evidência e correção, e a ordem de leitura. Reexecutar as verificações dos artefatos e comparar a entrega com a base para conferir o escopo do diff. | Aguardando autorização |
 | 5. Publicação | Com autorização, enviar a branch e abrir o PR no repositório indicado. Aguardar a revisão e o merge pelo responsável com preservação da ancestralidade. Conferir a ancestralidade e o escopo do diff na `main` pública e registrar o link de entrega. | Pendente |
 
 ## Forma de trabalho
@@ -37,3 +37,10 @@
 - A validação das ADRs e do índice conferiu 63 hashes na ancestralidade oficial, 37 caminhos históricos, links locais, datas em commits ou rastros citados, relações recíprocas de substituição e emenda, e a correspondência entre metadados e as dez ligações do grafo.
 - O bloco Mermaid do índice renderizou em SVG no contêiner Mermaid CLI 11.12.0. A validação foi local, e a publicação no GitHub fica para a etapa 5.
 - A etapa teve apenas alterações de documentação. A conferência de escopo e `git diff --check` foi aplicada em relação à base oficial.
+
+## Verificações da etapa 3
+
+- O HLD cobre as dez seções do enunciado, contém links para as 13 ADRs vigentes e descreve os sete serviços listados por `docker compose config --services`. O C2 apresenta o mesmo conjunto de serviços e indica a tecnologia das 14 relações.
+- Os níveis C1, C2 e C3 passaram individualmente e em conjunto na checagem `java -jar /plantuml.jar -checkonly "docs/c4/*.puml"`, com o JAR oficial do PlantUML 1.2026.10 e Java 21 via Docker, sem rede durante a compilação.
+- O guia de diagramas da Full Cycle serviu de referência para separar contexto, contêineres e componentes. O roteiro foi adaptado para usar o commit de referência e o HLD como entrada e gerar os níveis C1 a C3. O plugin não foi instalado. [Guia Diagrams Generator](https://github.com/devfullcycle/claude-mkt-place/blob/main/plugins/diagrams-generator/USAGE.md)
+- O código e a configuração permaneceram intactos. As validações foram do Compose, dos documentos e dos diagramas.

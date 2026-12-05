@@ -1,0 +1,50 @@
+@startuml
+!include <C4/C4_Component>
+
+title Horalis — C3 · Componentes da aplicação web
+LAYOUT_WITH_LEGEND()
+
+Container(nginx, "nginx", "Nginx 1.27", "Encaminha requisições dinâmicas ao PHP-FPM.")
+ContainerDb(postgres, "postgres", "PostgreSQL 16", "Dados de negócio e tokens do app.")
+ContainerDb(redis, "redis", "Redis 7", "Sessões e cache.")
+ContainerDb(s3, "s3", "API S3", "Objetos dos anexos.")
+System_Ext(sentry, "Sentry", "Coleta exceções quando configurado.")
+
+Container_Boundary(app, "app · Laravel 10 em PHP-FPM") {
+    Component(http, "Rotas e middleware HTTP", "Laravel HTTP Kernel", "Despacha rotas web e da API v1 e aplica suas proteções.")
+    Component(auth, "Autenticação", "Guards Laravel / Sanctum", "Gerencia sessões da equipe e autentica pacientes por token.")
+    Component(tenant, "Contexto de clínica", "Middleware / TenantContext / Eloquent", "Resolve a clínica e aplica o escopo tenant_id aos modelos associados.")
+    Component(painel, "Painel de clínica", "Controllers / Blade", "Exibe agenda, pacientes, profissionais e lista de espera; altera agendamentos.")
+    Component(api, "API do paciente", "Controllers / JSON Resources", "Expõe horários e permite consultar, marcar, reagendar e cancelar consultas.")
+    Component(agenda, "Disponibilidade", "Serviço PHP", "Calcula horários livres e verifica conflitos, bloqueios e feriados.")
+    Component(dados, "Modelos e dados sensíveis", "Eloquent / casts / HMAC-SHA256", "Persiste dados, cifra CPF e notas clínicas e calcula o índice de busca por CPF.")
+    Component(anexos, "Anexos", "AnexoController / ArmazenamentoAnexos", "Valida uploads, guarda objetos e redireciona downloads por URL temporária.")
+    Component(eventos, "Eventos de agendamento", "Laravel Events / listeners", "Registra transições de status e sinaliza entradas da lista de espera em cancelamentos.")
+    Component(erros, "Tratamento de exceções", "Laravel Exception Handler / SDK Sentry", "Reporta exceções se a integração estiver configurada.")
+}
+
+Rel(nginx, http, "Encaminha as requisições", "FastCGI")
+Rel(http, auth, "Executa os guards nas rotas protegidas")
+Rel(http, tenant, "Define a clínica nas rotas autenticadas")
+Rel(http, painel, "Roteia as páginas e ações da equipe")
+Rel(http, api, "Roteia as operações do paciente")
+Rel(http, anexos, "Roteia uploads e downloads")
+Rel(http, redis, "Usa cache para limitar requisições da API", "RESP")
+Rel(http, erros, "Encaminha exceções ao handler")
+Rel(auth, tenant, "Define a clínica informada no login do app")
+Rel(auth, dados, "Valida credenciais e emite tokens")
+Rel(auth, redis, "Lê e grava sessões do painel", "RESP")
+Rel(tenant, dados, "Aplica os filtros do contexto")
+Rel(painel, agenda, "Valida disponibilidade ao agendar")
+Rel(api, agenda, "Consulta horários e valida agendamentos")
+Rel(painel, dados, "Consulta e mantém registros da clínica")
+Rel(api, dados, "Consulta e mantém os agendamentos do paciente")
+Rel(agenda, dados, "Consulta faixas, bloqueios e agendas")
+Rel(dados, postgres, "Lê e grava registros", "SQL / PDO PostgreSQL")
+Rel(dados, eventos, "Dispara eventos de mudança de status")
+Rel(eventos, dados, "Atualiza as entradas da lista de espera")
+Rel(anexos, dados, "Persiste e consulta os metadados dos anexos")
+Rel(anexos, s3, "Salva objetos e gera links temporários", "API S3")
+Rel(erros, sentry, "Reporta exceções", "HTTPS")
+
+@enduml
